@@ -1,4 +1,4 @@
-export const popular_stocks = [
+export const STOCKS = [
   { symbol: 'NVDA', name: 'NVIDIA' },
   { symbol: 'AAPL', name: 'Apple' },
   { symbol: 'MSFT', name: 'Microsoft' },

@@ -9,6 +9,7 @@ export const saveAssetHistoryDaily = async ({ meta, values }) => {
     const query = `
       INSERT INTO asset_price_history_daily (
         symbol,
+        time_interval,
         datetime,
         open,
         high,
@@ -22,10 +23,10 @@ export const saveAssetHistoryDaily = async ({ meta, values }) => {
         asset_type
       )
       VALUES (
-        $1, $2, $3, $4, $5, $6,
-        $7, $8, $9, $10, $11, $12
+        $1, $2, $3, $4, $5, $6, $7,
+        $8, $9, $10, $11, $12, $13
       )
-      ON CONFLICT (symbol, datetime)
+      ON CONFLICT (symbol, time_interval, datetime)
       DO UPDATE SET
         open = EXCLUDED.open,
         high = EXCLUDED.high,
@@ -42,6 +43,7 @@ export const saveAssetHistoryDaily = async ({ meta, values }) => {
     for (const item of values) {
       await client.query(query, [
         meta.symbol,
+        meta.interval,
         item.datetime,
         item.open,
         item.high,

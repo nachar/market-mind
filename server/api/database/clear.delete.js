@@ -8,8 +8,8 @@ export default defineEventHandler(async () => {
 
     await client.query(`
       TRUNCATE TABLE
-        asset_price_history,
         asset_price_history_daily,
+        asset_price_history_yearly,
         stock_news
     `)
 

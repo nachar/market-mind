@@ -1,5 +1,5 @@
 import { getAssetHistory } from '../../services/twelve-data.js'
-import { saveAssetHistory } from '../../services/asset-price-history.js'
+import { saveAssetHistoryDaily } from '../../services/asset-price-history_daily.js'
 
 export default defineEventHandler(async (event) => {
   const { twelveDataApiKey } = useRuntimeConfig(event)
@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
       throw new Error('Invalid response from Twelve Data')
     }
 
-    const saved = await saveAssetHistory(data)
+    const saved = await saveAssetHistoryDaily(data)
 
     return {
       success: true,
